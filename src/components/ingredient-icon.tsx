@@ -1,5 +1,5 @@
 import {
-  Apple, Egg, Milk, Car, Carrot, Cheese, ChefHat, Wheat, Fish, Beef, Drumstick, Banana, Grape, Leaf, Clapperboard,
+  Apple, Egg, Milk, Carrot, ChefHat, Wheat, Fish, Beef, Drumstick, Banana, Grape, Leaf, Clapperboard,
   type LucideProps,
 } from 'lucide-react';
 import type { FC } from 'react';
@@ -12,7 +12,7 @@ const iconMap: Record<string, FC<LucideProps>> = {
   apple: Apple,
   egg: Egg,
   milk: Milk,
-  cheese: Cheese,
+  cheese: ChefHat,
   flour: Wheat,
   bread: Wheat,
   fish: Fish,

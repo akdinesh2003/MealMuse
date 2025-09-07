@@ -99,7 +99,9 @@ export default function RecipeManager() {
                                 <div className="flex justify-between items-center w-full pr-4">
                                     <span>{recipe.name}</span>
                                     <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
-                                        <Button variant="ghost" size="icon" onClick={() => handleEditClick(recipe)}><Edit className="w-4 h-4" /></Button>
+                                        <DialogTrigger asChild>
+                                            <Button variant="ghost" size="icon" onClick={() => handleEditClick(recipe)}><Edit className="w-4 h-4" /></Button>
+                                        </DialogTrigger>
                                         <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(recipe.id)}><Trash2 className="w-4 h-4" /></Button>
                                     </div>
                                 </div>
@@ -128,9 +130,11 @@ export default function RecipeManager() {
           </ScrollArea>
         </CardContent>
         <CardFooter>
-            <Button onClick={handleAddNewClick}>
-              <PlusCircle className="mr-2 h-4 w-4" /> Add New Recipe
-            </Button>
+            <DialogTrigger asChild>
+                <Button onClick={handleAddNewClick}>
+                  <PlusCircle className="mr-2 h-4 w-4" /> Add New Recipe
+                </Button>
+            </DialogTrigger>
         </CardFooter>
       </Card>
       
