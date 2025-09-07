@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useAppContext } from "@/contexts/app-context";
@@ -83,7 +84,13 @@ export default function PantryManager() {
   }
 
   return (
-    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+    <Dialog open={isDialogOpen} onOpenChange={(isOpen) => {
+        setIsDialogOpen(isOpen);
+        if (!isOpen) {
+            setEditingIngredient(null);
+            form.reset({ name: '', quantity: 1, unit: 'pcs', expiryDate: undefined, id: undefined });
+        }
+    }}>
       <Card className="h-full flex flex-col">
         <CardHeader>
           <CardTitle>My Pantry</CardTitle>
@@ -125,7 +132,10 @@ export default function PantryManager() {
                               <span className="sr-only">Edit Item</span>
                             </Button>
                         </DialogTrigger>
-                        <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(item.id)}><Trash2 className="w-4 h-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(item.id)}>
+                          <Trash2 className="w-4 h-4" />
+                          <span className="sr-only">Delete Item</span>
+                        </Button>
                       </CardFooter>
                     </Card>
                   )

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Flame, Star } from 'lucide-react';
@@ -24,6 +25,7 @@ export function GamificationElements() {
                 {state.gamification.badges.length}
               </span>
             )}
+            <span className="sr-only">Achievements</span>
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-80">

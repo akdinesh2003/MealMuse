@@ -79,7 +79,13 @@ export default function RecipeManager() {
   };
   
   return (
-    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+    <Dialog open={isDialogOpen} onOpenChange={(isOpen) => {
+        setIsDialogOpen(isOpen);
+        if (!isOpen) {
+            setEditingRecipe(null);
+            form.reset({ name: '', prepTime: '', tags: '', ingredients: [{ name: '', quantity: 1, unit: '' }], steps: '' });
+        }
+    }}>
       <Card className="h-full flex flex-col">
         <CardHeader>
           <CardTitle>My Recipes</CardTitle>
@@ -106,7 +112,10 @@ export default function RecipeManager() {
                                                 <span className="sr-only">Edit Recipe</span>
                                             </Button>
                                         </DialogTrigger>
-                                        <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(recipe.id)}><Trash2 className="w-4 h-4" /></Button>
+                                        <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(recipe.id)}>
+                                          <Trash2 className="w-4 h-4" />
+                                          <span className="sr-only">Delete Recipe</span>
+                                        </Button>
                                     </div>
                                 </div>
                             </AccordionTrigger>
@@ -145,7 +154,7 @@ export default function RecipeManager() {
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>{editingRecipe ? 'Edit Recipe' : 'Create a New Recipe'}</DialogTitle>
-          <DialogDescription>Add the details for your recipe below.</DialogDescription>
+          <DialogDescription>Add the details for your recipe below.</DialogD_cription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -173,12 +182,15 @@ export default function RecipeManager() {
                           <FormItem className="flex-1"><FormControl><Input placeholder="Ingredient" {...field} /></FormControl><FormMessage /></FormItem>
                         )} />
                         <FormField control={form.control} name={`ingredients.${index}.quantity`} render={({ field }) => (
-                          <FormItem className="w-24"><FormControl><Input type="number" placeholder="Qty" {...field} /></FormControl><FormMessage /></FormItem>
+                          <FormItem className="w-24"><FormControl><Input type="number" placeholder="Qty" {...field} /></FormControl><FormMessage /></FormMessage>
                         )} />
                         <FormField control={form.control} name={`ingredients.${index}.unit`} render={({ field }) => (
-                          <FormItem className="w-24"><FormControl><Input placeholder="Unit" {...field} /></FormControl><FormMessage /></FormItem>
+                          <FormItem className="w-24"><FormControl><Input placeholder="Unit" {...field} /></FormControl><FormMessage /></FormMessage>
                         )} />
-                        <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)}><Trash2 className="w-4 h-4"/></Button>
+                        <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)}>
+                          <Trash2 className="w-4 h-4"/>
+                          <span className="sr-only">Remove Ingredient</span>
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -186,7 +198,7 @@ export default function RecipeManager() {
                 </div>
 
                 <FormField control={form.control} name="steps" render={({ field }) => (
-                  <FormItem><FormLabel>Preparation Steps</FormLabel><FormControl><Textarea placeholder="1. Mix flour and eggs..." {...field} rows={8}/></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Preparation Steps</FormLabel><FormControl><Textarea placeholder="1. Mix flour and eggs..." {...field} rows={8}/></FormControl><FormMessage /></FormMessage>
                 )} />
               </div>
             </ScrollArea>
@@ -200,4 +212,3 @@ export default function RecipeManager() {
     </Dialog>
   );
 }
-
