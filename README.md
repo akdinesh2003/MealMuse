@@ -4,9 +4,6 @@
 
 MealMuse is an intelligent meal planning application designed to make your culinary life easier, more creative, and more enjoyable. It combines smart pantry tracking with generative AI to provide a personalized cooking experience.
 
-![MealMuse Screenshot](https://picsum.photos/1200/600?random=1)
-*<p align="center">A placeholder image of the beautiful MealMuse interface.</p>*
-
 ---
 
 ## 🌟 Core Features
@@ -115,6 +112,4 @@ A brief overview of the key directories:
 
 ## ✍️ Author
 
-This project was created by:
-
-**Dinesh A** - [https://github.com/akdinesh2003/MealMuse](https://github.com/akdinesh2003/MealMuse)
+**AK DINESH** - https://github.com/akdinesh2003
