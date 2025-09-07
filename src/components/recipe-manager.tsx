@@ -166,10 +166,10 @@ export default function RecipeManager() {
 
                 <div className="flex gap-4">
                   <FormField control={form.control} name="prepTime" render={({ field }) => (
-                    <FormItem className="flex-1"><FormLabel>Prep Time</FormLabel><FormControl><Input placeholder="e.g., 20 mins" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem className="flex-1"><FormLabel>Prep Time</FormLabel><FormControl><Input placeholder="e.g., 20 mins" {...field} /></FormControl><FormMessage /></FormMessage>
                   )} />
                   <FormField control={form.control} name="tags" render={({ field }) => (
-                    <FormItem className="flex-1"><FormLabel>Tags</FormLabel><FormControl><Input placeholder="Breakfast, Sweet (comma-separated)" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem className="flex-1"><FormLabel>Tags</FormLabel><FormControl><Input placeholder="Breakfast, Sweet (comma-separated)" {...field} /></FormControl><FormMessage /></FormMessage>
                   )} />
                 </div>
                 
