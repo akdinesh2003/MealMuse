@@ -117,4 +117,4 @@ A brief overview of the key directories:
 
 This project was created by:
 
-**[Your Name]** - [Your Link]
+**Dinesh A** - [https://github.com/akdinesh2003/MealMuse](https://github.com/akdinesh2003/MealMuse)
