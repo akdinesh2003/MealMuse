@@ -102,10 +102,8 @@ export default function RecipeManager() {
                                     <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
                                         <DialogTrigger asChild>
                                             <Button variant="ghost" size="icon" onClick={() => handleEditClick(recipe)}>
-                                              <>
                                                 <Edit className="w-4 h-4" />
                                                 <span className="sr-only">Edit Recipe</span>
-                                              </>
                                             </Button>
                                         </DialogTrigger>
                                         <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(recipe.id)}><Trash2 className="w-4 h-4" /></Button>

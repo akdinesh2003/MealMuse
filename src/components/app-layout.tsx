@@ -47,12 +47,10 @@ export default function AppLayout() {
         <header className="sticky top-0 z-10 flex items-center justify-between h-16 px-4 bg-background/80 backdrop-blur-sm border-b">
           <div className="flex items-center gap-4">
             <SidebarTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <>
-                  <PanelLeft />
-                  <span className="sr-only">Toggle Sidebar</span>
-                </>
-              </Button>
+                <Button variant="ghost" size="icon">
+                    <PanelLeft />
+                    <span className="sr-only">Toggle Sidebar</span>
+                </Button>
             </SidebarTrigger>
             <h2 className="text-lg font-semibold">{views[activeView].title}</h2>
           </div>
