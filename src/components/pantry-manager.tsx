@@ -30,42 +30,95 @@ const ingredientSchema = z.object({
 
 type IngredientFormData = z.infer<typeof ingredientSchema>;
 
+function IngredientForm({
+  onSubmit,
+  initialValues,
+  onClose,
+}: {
+  onSubmit: (data: IngredientFormData) => void;
+  initialValues: IngredientFormData;
+  onClose: () => void;
+}) {
+  const form = useForm<IngredientFormData>({
+    resolver: zodResolver(ingredientSchema),
+    defaultValues: initialValues,
+  });
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField control={form.control} name="name" render={({ field }) => (
+          <FormItem>
+            <FormLabel>Ingredient Name</FormLabel>
+            <FormControl><Input placeholder="e.g., Eggs" {...field} /></FormControl>
+            <FormMessage />
+          </FormItem>
+        )} />
+        <div className="flex gap-4">
+          <FormField control={form.control} name="quantity" render={({ field }) => (
+            <FormItem className="flex-1">
+              <FormLabel>Quantity</FormLabel>
+              <FormControl><Input type="number" {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )} />
+          <FormField control={form.control} name="unit" render={({ field }) => (
+            <FormItem className="flex-1">
+              <FormLabel>Unit</FormLabel>
+              <FormControl><Input placeholder="pcs, g, ml" {...field} /></FormControl>
+              <FormMessage />
+            </FormItem>
+          )} />
+        </div>
+        <FormField control={form.control} name="expiryDate" render={({ field }) => (
+          <FormItem className="flex flex-col">
+            <FormLabel>Expiration Date</FormLabel>
+            <Popover>
+              <PopoverTrigger asChild>
+                <FormControl>
+                  <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                    {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
+                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                  </Button>
+                </FormControl>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus />
+              </PopoverContent>
+            </Popover>
+            <FormMessage />
+          </FormItem>
+        )} />
+        <DialogFooter>
+            <DialogClose asChild><Button type="button" variant="ghost" onClick={onClose}>Cancel</Button></DialogClose>
+            <Button type="submit">Save Ingredient</Button>
+        </DialogFooter>
+      </form>
+    </Form>
+  );
+}
+
 export default function PantryManager() {
   const { state, dispatch } = useAppContext();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingIngredient, setEditingIngredient] = useState<Ingredient | null>(null);
 
-  const form = useForm<IngredientFormData>({
-    resolver: zodResolver(ingredientSchema),
-    defaultValues: {
-      name: '',
-      quantity: 1,
-      unit: 'pcs',
-    }
-  });
-
-  const onSubmit = (data: IngredientFormData) => {
+  const handleFormSubmit = (data: IngredientFormData) => {
     dispatch({
       type: data.id ? 'UPDATE_PANTRY_ITEM' : 'ADD_PANTRY_ITEM',
       payload: { ...data, id: data.id || Date.now().toString() } as Ingredient
     });
     setIsDialogOpen(false);
     setEditingIngredient(null);
-    form.reset({ name: '', quantity: 1, unit: 'pcs', expiryDate: undefined, id: undefined });
   };
 
   const handleEditClick = (ingredient: Ingredient) => {
     setEditingIngredient(ingredient);
-    form.reset({
-      ...ingredient,
-      expiryDate: ingredient.expiryDate ? new Date(ingredient.expiryDate) : undefined,
-    });
     setIsDialogOpen(true);
   };
   
   const handleAddNewClick = () => {
     setEditingIngredient(null);
-    form.reset({ name: '', quantity: 1, unit: 'pcs', expiryDate: undefined, id: undefined });
     setIsDialogOpen(true);
   }
 
@@ -83,14 +136,23 @@ export default function PantryManager() {
       return 'good';
   }
 
+  const closeDialog = () => {
+    setIsDialogOpen(false);
+    setEditingIngredient(null);
+  }
+
+  const getInitialFormValues = (): IngredientFormData => {
+    if (editingIngredient) {
+      return {
+        ...editingIngredient,
+        expiryDate: editingIngredient.expiryDate ? new Date(editingIngredient.expiryDate) : undefined,
+      };
+    }
+    return { name: '', quantity: 1, unit: 'pcs', expiryDate: undefined };
+  };
+
   return (
-    <Dialog open={isDialogOpen} onOpenChange={(isOpen) => {
-        setIsDialogOpen(isOpen);
-        if (!isOpen) {
-            setEditingIngredient(null);
-            form.reset({ name: '', quantity: 1, unit: 'pcs', expiryDate: undefined, id: undefined });
-        }
-    }}>
+    <>
       <Card className="h-full flex flex-col">
         <CardHeader>
           <CardTitle>My Pantry</CardTitle>
@@ -126,12 +188,10 @@ export default function PantryManager() {
                         )}
                       </CardContent>
                       <CardFooter className="flex justify-end gap-2">
-                        <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" onClick={() => handleEditClick(item)}>
-                              <Edit className="w-4 h-4" />
-                              <span className="sr-only">Edit Item</span>
-                            </Button>
-                        </DialogTrigger>
+                          <Button variant="ghost" size="icon" onClick={() => handleEditClick(item)}>
+                            <Edit className="w-4 h-4" />
+                            <span className="sr-only">Edit Item</span>
+                          </Button>
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(item.id)}>
                           <Trash2 className="w-4 h-4" />
                           <span className="sr-only">Delete Item</span>
@@ -145,70 +205,25 @@ export default function PantryManager() {
           </ScrollArea>
         </CardContent>
         <CardFooter>
-          <DialogTrigger asChild>
             <Button onClick={handleAddNewClick}>
               <PlusCircle className="mr-2 h-4 w-4" /> Add New Item
             </Button>
-          </DialogTrigger>
         </CardFooter>
       </Card>
 
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{editingIngredient ? 'Edit Ingredient' : 'Add New Ingredient'}</DialogTitle>
-          <DialogDescription>Fill in the details of your ingredient.</DialogDescription>
-        </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField control={form.control} name="name" render={({ field }) => (
-              <FormItem>
-                <FormLabel>Ingredient Name</FormLabel>
-                <FormControl><Input placeholder="e.g., Eggs" {...field} /></FormControl>
-                <FormMessage />
-              </FormItem>
-            )} />
-            <div className="flex gap-4">
-              <FormField control={form.control} name="quantity" render={({ field }) => (
-                <FormItem className="flex-1">
-                  <FormLabel>Quantity</FormLabel>
-                  <FormControl><Input type="number" {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
-              <FormField control={form.control} name="unit" render={({ field }) => (
-                <FormItem className="flex-1">
-                  <FormLabel>Unit</FormLabel>
-                  <FormControl><Input placeholder="pcs, g, ml" {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
-            </div>
-            <FormField control={form.control} name="expiryDate" render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel>Expiration Date</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus />
-                  </PopoverContent>
-                </Popover>
-                <FormMessage />
-              </FormItem>
-            )} />
-            <DialogFooter>
-                <DialogClose asChild><Button type="button" variant="ghost">Cancel</Button></DialogClose>
-                <Button type="submit">Save Ingredient</Button>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogContent>
-    </Dialog>
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{editingIngredient ? 'Edit Ingredient' : 'Add New Ingredient'}</DialogTitle>
+            <DialogDescription>Fill in the details of your ingredient.</DialogDescription>
+          </DialogHeader>
+          <IngredientForm 
+            onSubmit={handleFormSubmit}
+            initialValues={getInitialFormValues()}
+            onClose={closeDialog}
+          />
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
