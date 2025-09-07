@@ -175,29 +175,33 @@ export default function MealPlanner() {
       </Card>
       
       <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4">
-        {daysOfWeek.map(day => (
-          <div key={day} onDragOver={handleDragOver} onDrop={(e) => handleDrop(e, day)} className="bg-card rounded-lg border flex flex-col">
-            <h3 className="p-3 font-semibold text-center border-b">{day}</h3>
-            <ScrollArea className="flex-1">
-                <div className="p-2 space-y-2">
-                {state.weeklyPlan[day.toLowerCase()]?.map(meal => (
-                    <div key={meal.id} className="text-sm p-2 bg-background rounded-md relative group">
-                        {meal.name}
-                        <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => handleRemoveMeal(day.toLowerCase(), meal.id)}>
-                            <span className="sr-only">Remove meal</span>
-                            &times;
-                        </Button>
-                    </div>
-                ))}
-                {(!state.weeklyPlan[day.toLowerCase()] || state.weeklyPlan[day.toLowerCase()].length === 0) && (
-                    <div className="h-24 flex items-center justify-center">
-                        <p className="text-xs text-muted-foreground text-center">Drop a meal here</p>
-                    </div>
-                )}
-                </div>
-            </ScrollArea>
-          </div>
-        ))}
+        {daysOfWeek.map(day => {
+          const dayKey = day.toLowerCase();
+          const mealsForDay = state.weeklyPlan[dayKey] || [];
+          return (
+            <div key={day} onDragOver={handleDragOver} onDrop={(e) => handleDrop(e, day)} className="bg-card rounded-lg border flex flex-col">
+              <h3 className="p-3 font-semibold text-center border-b">{day}</h3>
+              <ScrollArea className="flex-1">
+                  <div className="p-2 space-y-2">
+                  {mealsForDay.map(meal => (
+                      <div key={meal.id} className="text-sm p-2 bg-background rounded-md relative group">
+                          {meal.name}
+                          <Button variant="ghost" size="icon" className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => handleRemoveMeal(day.toLowerCase(), meal.id)}>
+                              <span className="sr-only">Remove meal</span>
+                              &times;
+                          </Button>
+                      </div>
+                  ))}
+                  {mealsForDay.length === 0 && (
+                      <div className="h-24 flex items-center justify-center">
+                          <p className="text-xs text-muted-foreground text-center">Drop a meal here</p>
+                      </div>
+                  )}
+                  </div>
+              </ScrollArea>
+            </div>
+          )
+        })}
       </div>
     </div>
   );
