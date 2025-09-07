@@ -154,7 +154,7 @@ export default function RecipeManager() {
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>{editingRecipe ? 'Edit Recipe' : 'Create a New Recipe'}</DialogTitle>
-          <DialogDescription>Add the details for your recipe below.</DialogD_cription>
+          <DialogDescription>Add the details for your recipe below.</DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
