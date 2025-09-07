@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, type ReactNode } from 'react';
@@ -12,7 +13,7 @@ import GroceryListManager from './grocery-list-manager';
 import { GamificationElements } from './gamification-elements';
 import { useAppContext } from '@/contexts/app-context';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Smile, Zap, Coffee } from 'lucide-react';
+import { Smile, Zap, Coffee, PanelLeft } from 'lucide-react';
 
 const views: Record<string, { title: string; component: ReactNode }> = {
   planner: { title: 'Meal Planner', component: <MealPlanner /> },
@@ -45,9 +46,12 @@ export default function AppLayout() {
       <SidebarInset className="flex flex-col">
         <header className="sticky top-0 z-10 flex items-center justify-between h-16 px-4 bg-background/80 backdrop-blur-sm border-b">
           <div className="flex items-center gap-4">
-            <SidebarTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
-                <MealMuseLogo className="w-6 h-6 text-foreground" />
+            <SidebarTrigger asChild className="md:hidden">
+              <Button variant="ghost" size="icon">
+                <>
+                  <PanelLeft />
+                  <span className="sr-only">Toggle Sidebar</span>
+                </>
               </Button>
             </SidebarTrigger>
             <h2 className="text-lg font-semibold">{views[activeView].title}</h2>

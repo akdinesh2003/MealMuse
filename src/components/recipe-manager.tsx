@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useAppContext } from "@/contexts/app-context";
@@ -100,7 +101,12 @@ export default function RecipeManager() {
                                     <span>{recipe.name}</span>
                                     <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
                                         <DialogTrigger asChild>
-                                            <Button variant="ghost" size="icon" onClick={() => handleEditClick(recipe)}><Edit className="w-4 h-4" /></Button>
+                                            <Button variant="ghost" size="icon" onClick={() => handleEditClick(recipe)}>
+                                              <>
+                                                <Edit className="w-4 h-4" />
+                                                <span className="sr-only">Edit Recipe</span>
+                                              </>
+                                            </Button>
                                         </DialogTrigger>
                                         <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(recipe.id)}><Trash2 className="w-4 h-4" /></Button>
                                     </div>
@@ -196,3 +202,4 @@ export default function RecipeManager() {
     </Dialog>
   );
 }
+

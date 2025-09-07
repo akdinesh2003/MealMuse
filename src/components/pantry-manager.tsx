@@ -120,7 +120,10 @@ export default function PantryManager() {
                       </CardContent>
                       <CardFooter className="flex justify-end gap-2">
                         <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" onClick={() => handleEditClick(item)}><Edit className="w-4 h-4" /></Button>
+                            <Button variant="ghost" size="icon" onClick={() => handleEditClick(item)}>
+                              <Edit className="w-4 h-4" />
+                              <span className="sr-only">Edit Item</span>
+                            </Button>
                         </DialogTrigger>
                         <Button variant="ghost" size="icon" onClick={() => handleDeleteClick(item.id)}><Trash2 className="w-4 h-4" /></Button>
                       </CardFooter>
